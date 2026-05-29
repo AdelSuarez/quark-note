@@ -14,5 +14,21 @@ final appRouter = GoRouter(
       name: FoldersScreen.routeName,
       builder: (context, state) => FoldersScreen(),
     ),
+    GoRoute(
+      path: '/folder-details',
+      name: FolderDetailsScreen.routeName,
+      builder: (context, state) => FolderDetailsScreen(),
+    ),
+    GoRoute(
+      path: '/note-details',
+      name: NoteDetails.routeName,
+      builder: (context, state) => NoteDetails(),
+    ),
+
+    GoRoute(
+      path: '/create-note',
+      name: CreateNoteScreen.routeName,
+      builder: (context, state) => CreateNoteScreen(),
+    ),
   ],
 );

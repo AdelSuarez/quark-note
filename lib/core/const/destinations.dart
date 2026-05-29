@@ -3,7 +3,7 @@ import 'package:quark_note/presentation/screens/screens.dart';
 
 enum Destinations {
   home('Home', 'Inicio', Icons.flash_on_rounded, QuickNoteScreen()),
-  note('Note', 'Notas', Icons.folder, NoteScreen()),
+  note('Note', 'Notas', Icons.folder, NotesScreen()),
   todo('To-do', 'To-do', Icons.check_circle_sharp, TodoScreen()),
   diary('Diary', 'Diario', Icons.menu_book_outlined, DiaryScreen());
 

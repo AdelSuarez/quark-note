@@ -74,10 +74,11 @@ class QuickNoteScreen extends StatelessWidget {
                             keyboardType: TextInputType.multiline,
                             textAlignVertical: TextAlignVertical.top,
                             style: const TextStyle(fontSize: 16.0, height: 1.4),
-                            decoration: const InputDecoration(
+                            decoration: InputDecoration(
                               hintText: '¿Qué tienes en mente hoy?...',
                               border: InputBorder.none,
                               isDense: true,
+                              fillColor: Colors.grey.shade50,
                             ),
                           ),
                         ),

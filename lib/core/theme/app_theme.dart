@@ -15,14 +15,11 @@ class AppTheme {
     ),
 
     textSelectionTheme: TextSelectionThemeData(
-      // 1. El color de fondo del texto resaltado/seleccionado
-      selectionColor: AppColor
-          .select
-          .value, // Cambia esto por el color que quieras (usa transparencias si es muy oscuro)
-      // 2. El color del cursor (la barra que parpadea)
+      // El color de fondo del texto resaltado/seleccionado
+      selectionColor: AppColor.select.value,
+      //  El color del cursor (la barra que parpadea)
       cursorColor: AppColor.primary.value,
-
-      // 3. El color de los tiradores/gotitas para arrastrar la selección
+      // El color de los tiradores/gotitas para arrastrar la selección
       selectionHandleColor: AppColor.primary.value,
     ),
 
@@ -86,6 +83,16 @@ class AppTheme {
       style: ButtonStyle(
         iconColor: WidgetStateProperty.all(AppColor.primary.value),
       ),
+    ),
+
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: Colors.white,
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(15),
+        borderSide: BorderSide(color: AppColor.primary.value, width: 2),
+      ),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(15)),
     ),
   );
 }

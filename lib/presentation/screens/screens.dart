@@ -1,6 +1,9 @@
-export 'package:quark_note/presentation/screens/note/folders_screen.dart';
+export 'package:quark_note/presentation/screens/note/create_note_screen.dart';
+export 'package:quark_note/presentation/screens/note/note_details.dart';
+export 'package:quark_note/presentation/screens/folder/folder_details_screen.dart';
+export 'package:quark_note/presentation/screens/folder/folders_screen.dart';
 export 'package:quark_note/presentation/screens/diary/diary_screen.dart';
 export 'package:quark_note/presentation/screens/todo/todo_screen.dart';
-export 'package:quark_note/presentation/screens/note/note_screen.dart';
+export 'package:quark_note/presentation/screens/note/notes_screen.dart';
 export 'package:quark_note/presentation/screens/root_screen.dart';
 export 'package:quark_note/presentation/screens/quick_note/quick_note_screen.dart';
