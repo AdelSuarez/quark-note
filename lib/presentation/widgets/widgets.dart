@@ -1,3 +1,4 @@
+export 'package:quark_note/presentation/widgets/utils/quill_tool_bar.dart';
 export 'package:quark_note/presentation/widgets/utils/custom_text_form_field.dart';
 
 export 'package:quark_note/presentation/widgets/note/option_bottom_sheet.dart';

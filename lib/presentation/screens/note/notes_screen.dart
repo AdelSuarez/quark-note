@@ -45,7 +45,7 @@ class NotesScreen extends StatelessWidget {
                     itemCount: carpetasDesdeDB.length,
                     itemBuilder: (context, index) {
                       return Padding(
-                        padding: const EdgeInsets.only(right: 12),
+                        padding: const EdgeInsets.only(right: 5),
                         child: GestureDetector(
                           onTap: () =>
                               context.pushNamed(FolderDetailsScreen.routeName),

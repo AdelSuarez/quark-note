@@ -3,7 +3,11 @@ import 'package:quark_note/core/const/colors.dart';
 
 class AppTheme {
   ThemeData getTheme() => ThemeData(
-    colorSchemeSeed: AppColor.primary.value,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: Colors.black,
+      // brightness: Brightness.dark,
+    ),
+    // colorSchemeSeed: Colors.grey,
     scaffoldBackgroundColor: AppColor.neutral.value,
     useMaterial3: true,
 
@@ -16,7 +20,7 @@ class AppTheme {
 
     textSelectionTheme: TextSelectionThemeData(
       // El color de fondo del texto resaltado/seleccionado
-      selectionColor: AppColor.select.value,
+      selectionColor: AppColor.select.value.withValues(alpha: 0.5),
       //  El color del cursor (la barra que parpadea)
       cursorColor: AppColor.primary.value,
       // El color de los tiradores/gotitas para arrastrar la selección
@@ -93,6 +97,33 @@ class AppTheme {
         borderSide: BorderSide(color: AppColor.primary.value, width: 2),
       ),
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(15)),
+    ),
+
+    checkboxTheme: CheckboxThemeData(
+      // Controla el color de fondo del checkbox según su estado
+      fillColor: WidgetStateProperty.resolveWith<Color>((states) {
+        if (states.contains(WidgetState.selected)) {
+          return Colors.black; // Fondo negro al estar seleccionado
+        }
+        return Colors.transparent; // Fondo transparente al estar desmarcado
+      }),
+
+      // Controla el color del borde externo cuando está desmarcado o seleccionado
+      side: WidgetStateBorderSide.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return const BorderSide(color: Colors.black, width: 2);
+        }
+        return const BorderSide(
+          color: Colors.grey,
+          width: 2,
+        ); // Borde gris desmarcado
+      }),
+
+      // Color de la palomita/visto bueno
+      checkColor: WidgetStateProperty.all(Colors.white),
+
+      // Opcional: Da forma redondeada a las esquinas del checkbox en toda la app
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
     ),
   );
 }

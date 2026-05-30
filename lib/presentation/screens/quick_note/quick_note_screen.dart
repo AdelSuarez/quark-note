@@ -1,25 +1,36 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:quark_note/core/const/colors.dart';
+import 'package:flutter_quill/flutter_quill.dart';
+import 'package:quark_note/core/const/const.dart';
+import 'package:quark_note/presentation/widgets/widgets.dart';
 
-class QuickNoteScreen extends StatelessWidget {
+class QuickNoteScreen extends StatefulWidget {
   static const String routeName = "quick_note_screen";
   const QuickNoteScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+  State<QuickNoteScreen> createState() => _QuickNoteScreenState();
+}
 
+class _QuickNoteScreenState extends State<QuickNoteScreen> {
+  final QuillController _controller = QuillController.basic();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
           "Quick Note",
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 26),
         ),
         actions: [
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.settings_outlined),
-          ),
+          IconButton(onPressed: () {}, icon: const Icon(Icons.settings)),
         ],
       ),
       body: SafeArea(
@@ -32,20 +43,40 @@ class QuickNoteScreen extends StatelessWidget {
                 children: [
                   Text(
                     'Nota rápida',
-                    style: theme.textTheme.headlineMedium?.copyWith(
+                    style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      letterSpacing: -0.5,
+                      fontSize: 20,
+                      // letterSpacing: -0.5,
                     ),
                   ),
                   Spacer(),
-                  IconButton(onPressed: () {}, icon: Icon(Icons.close)),
+                  IconButton(
+                    onPressed: () {
+                      _controller.document = Document();
 
-                  IconButton(onPressed: () {}, icon: Icon(Icons.save)),
+                      // Mueve el cursor automáticamente al inicio del texto
+                      _controller.updateSelection(
+                        const TextSelection.collapsed(offset: 0),
+                        ChangeSource.local,
+                      );
+                    },
+                    icon: Icon(Icons.replay_outlined),
+                  ),
+
+                  IconButton(
+                    onPressed: () {
+                      final String json = jsonEncode(
+                        _controller.document.toDelta().toJson(),
+                      );
+
+                      print(json);
+                    },
+                    icon: Icon(Icons.save),
+                  ),
                 ],
               ),
             ),
 
-            // El input grande adaptado con la barra de herramientas interna
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(
@@ -67,18 +98,12 @@ class QuickNoteScreen extends StatelessWidget {
                       Expanded(
                         child: Padding(
                           padding: const EdgeInsets.all(16.0),
-                          child: TextField(
-                            maxLines: null,
-                            minLines: null,
-                            expands: true,
-                            keyboardType: TextInputType.multiline,
-                            textAlignVertical: TextAlignVertical.top,
-                            style: const TextStyle(fontSize: 16.0, height: 1.4),
-                            decoration: InputDecoration(
-                              hintText: '¿Qué tienes en mente hoy?...',
-                              border: InputBorder.none,
-                              isDense: true,
-                              fillColor: Colors.grey.shade50,
+                          child: QuillEditor.basic(
+                            controller: _controller,
+                            config: QuillEditorConfig(
+                              // readOnly: false,
+                              placeholder: 'Empieza a escribir tu idea aquí...',
+                              padding: EdgeInsets.zero,
                             ),
                           ),
                         ),
@@ -87,58 +112,10 @@ class QuickNoteScreen extends StatelessWidget {
                       const Divider(height: 1, thickness: 0.5),
 
                       Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8.0,
-                          vertical: 4.0,
-                        ),
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Row(
-                            children: [
-                              IconButton(
-                                icon: const Icon(
-                                  Icons.format_bold_rounded,
-                                  size: 22,
-                                ),
-                                onPressed: () {},
-                              ),
-                              IconButton(
-                                icon: const Icon(
-                                  Icons.format_italic_rounded,
-                                  size: 22,
-                                ),
-                                onPressed: () {},
-                              ),
-                              IconButton(
-                                icon: const Icon(
-                                  Icons.format_list_bulleted_rounded,
-                                  size: 22,
-                                ),
-                                onPressed: () {},
-                              ),
-                              IconButton(
-                                icon: const Icon(
-                                  Icons.add_photo_alternate_outlined,
-                                  size: 22,
-                                ),
-                                onPressed: () {},
-                              ),
-                              IconButton(
-                                icon: const Icon(
-                                  Icons.label_outline_rounded,
-                                  size: 22,
-                                ),
-                                onPressed: () {},
-                              ),
-                              IconButton(
-                                icon: const Icon(
-                                  Icons.palette_outlined,
-                                  size: 22,
-                                ),
-                                onPressed: () {},
-                              ),
-                            ],
-                          ),
+                        padding: const EdgeInsets.symmetric(vertical: 5),
+                        child: QuillToolBar(
+                          controller: _controller,
+                          color: Colors.grey.shade50,
                         ),
                       ),
                     ],
@@ -146,56 +123,6 @@ class QuickNoteScreen extends StatelessWidget {
                 ),
               ),
             ),
-
-            // // 3. Botones de Acción Inferiores Mejorados
-            // Padding(
-            //   padding: const EdgeInsets.only(
-            //     left: 16,
-            //     right: 16,
-            //     top: 8,
-            //     bottom: 16,
-            //   ),
-            //   child: Row(
-            //     children: [
-            //       OutlinedButton(
-            //         onPressed: () {},
-            //         style: OutlinedButton.styleFrom(
-            //           padding: const EdgeInsets.symmetric(
-            //             vertical: 14,
-            //             horizontal: 20,
-            //           ),
-            //           shape: RoundedRectangleBorder(
-            //             borderRadius: BorderRadius.circular(12),
-            //           ),
-            //         ),
-            //         child: Icon(Icons.close, color: AppColor.primary.value),
-            //       ),
-            //       const SizedBox(width: 12),
-            //       // Botón principal de guardar (Expansivo y cómodo)
-            //       Expanded(
-            //         child: FilledButton.icon(
-            //           style: FilledButton.styleFrom(
-            //             padding: const EdgeInsets.symmetric(vertical: 14),
-            //             shape: RoundedRectangleBorder(
-            //               borderRadius: BorderRadius.circular(14),
-            //             ),
-            //           ),
-            //           onPressed: () {
-            //             // Lógica para guardar la nota rápida
-            //           },
-            //           icon: const Icon(Icons.done_rounded),
-            //           label: const Text(
-            //             'Guardar Nota',
-            //             style: TextStyle(
-            //               fontWeight: FontWeight.bold,
-            //               fontSize: 16,
-            //             ),
-            //           ),
-            //         ),
-            //       ),
-            //     ],
-            //   ),
-            // ),
           ],
         ),
       ),
